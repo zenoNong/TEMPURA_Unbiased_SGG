@@ -1,0 +1,83 @@
+# # ========================
+# # Python
+# # ========================
+# __pycache__/
+# *.py[cod]
+# *$py.class
+# *.so
+
+# # ========================
+# # Cython build artifacts
+# # ========================
+# # Generated C files from .pyx
+# lib/draw_rectangles/draw_rectangles.c
+# lib/fpn/box_intersections_cpu/bbox.c
+
+# # Pre-compiled Cython extensions (Linux/Python 3.7 - no longer used)
+# *.cpython-37m-x86_64-linux-gnu.so
+
+# # ========================
+# # Build / Distribution
+# # ========================
+# build/
+# dist/
+# *.egg-info/
+# *.egg
+
+# # ========================
+# # Legacy C++ extensions (replaced by torchvision.ops)
+# # ========================
+# fasterRCNN/lib/model/_C*.so
+
+# # ========================
+# # IDE / Editor
+# # ========================
+# .idea/
+# .vscode/
+# *.swp
+# *.swo
+# *~
+# .DS_Store
+
+# # ========================
+# # Jupyter Notebooks
+# # ========================
+# .ipynb_checkpoints/
+
+# # ========================
+# # Data & Models (large files - user should download separately)
+# # ========================
+# data/
+# fasterRCNN/data/
+# fasterRCNN/models/
+# *.pth
+# *.pkl
+# *.npy
+
+# # GloVe word vectors (downloaded at runtime)
+# glove.6B*/
+# glove.42B*/
+# glove.840B*/
+
+# # ========================
+# # Training outputs
+# # ========================
+# output/
+# logs/
+# tensorboard/
+# wandb/
+
+# # ========================
+# # OS files
+# # ========================
+# Thumbs.db
+# Desktop.ini
+# .DS_Store
+
+# # ========================
+# # Virtual environments
+# # ========================
+# venv/
+# env/
+# .env/
+# .conda/

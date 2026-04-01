@@ -1,0 +1,20 @@
+# Requirements for running TEMPURA Unbiased SGG on Google Colab with T4 GPU
+# Compatible with Python 3.10+ and PyTorch 2.x
+#
+# NOTE: PyTorch and torchvision are pre-installed on Google Colab.
+# Only install the additional dependencies below.
+
+# Core dependencies (PyTorch, torchvision are already on Colab)
+numpy>=1.24
+scipy>=1.10
+opencv-python>=4.8
+h5py>=3.8
+tqdm>=4.65
+
+# ML / NLP utilities
+easydict>=1.9
+PyYAML>=6.0
+dill>=0.3.6
+
+# For word vectors
+# six is no longer needed (replaced with native Python 3)
