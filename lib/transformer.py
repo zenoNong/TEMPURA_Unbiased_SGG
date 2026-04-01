@@ -209,9 +209,9 @@ class transformer(nn.Module):
 
         # sliding window size = 2
         for j in range(b - 1):
-            global_input[:torch.sum((im_idx == j) + (im_idx == j + 1)), j, :] = mem_encoder_features[(im_idx == j) + (im_idx == j + 1)]
-            idx[:torch.sum((im_idx == j) + (im_idx == j + 1)), j] = im_idx[(im_idx == j) + (im_idx == j + 1)]
-            idx_plus[:torch.sum((im_idx == j) + (im_idx == j + 1)), j] = rel_idx[(im_idx == j) + (im_idx == j + 1)] #TODO
+            global_input[:torch.sum(((im_idx == j) | (im_idx == j + 1)).to(rel_idx.device)), j, :] = mem_encoder_features[((im_idx == j) | (im_idx == j + 1)).to(rel_idx.device)]
+            idx[:torch.sum(((im_idx == j) | (im_idx == j + 1)).to(rel_idx.device)), j] = im_idx[((im_idx == j) | (im_idx == j + 1)).to(rel_idx.device)]
+            idx_plus[:torch.sum(((im_idx == j) | (im_idx == j + 1)).to(rel_idx.device)), j] = rel_idx[((im_idx == j) | (im_idx == j + 1)).to(rel_idx.device)] #TODO
 
             position_embed[:torch.sum(im_idx == j), j, :] = self.position_embedding.weight[0]
             position_embed[torch.sum(im_idx == j):torch.sum(im_idx == j)+torch.sum(im_idx == j+1), j, :] = self.position_embedding.weight[1]

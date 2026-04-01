@@ -123,6 +123,8 @@ class AG(Dataset):
         filter_nonperson_box_frame = False: still use the frames without person box, FasterRCNN may find the person
         '''
         for i in video_dict.keys():
+            if not os.path.exists(os.path.join(self.frames_path, i)): 
+                continue
             video = []
             gt_annotation_video = []
             for j in video_dict[i]:
@@ -173,10 +175,10 @@ class AG(Dataset):
         print('x' * 60)
 
         ## for a mini dataset debugging
-
-        # self.video_list = self.video_list[:50]
-        # self.video_size = self.video_size[:50]
-        # self.gt_annotations = self.gt_annotations[:50]
+        
+        # self.video_list = self.video_list[:10]
+        # self.video_size = self.video_size[:10]
+        # self.gt_annotations = self.gt_annotations[:10]
         
     def __getitem__(self, index):
 

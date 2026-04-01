@@ -119,7 +119,7 @@ def uncertainty_computation(data,dataset,object_detector,model,unc_vals,device,
                 # if background memory not wanted
                 if not background_mem:
                     batch_unc = batch_unc[:,1:]
-                    batch_unc = batch_unc[obj_labels!=0,:]
+                    batch_unc = batch_unc[(obj_labels!=0).to(batch_unc.device),:]
                 tmp_dict[u] = batch_unc.numpy()
 
                 for cls in unq_labels:
@@ -134,7 +134,7 @@ def uncertainty_computation(data,dataset,object_detector,model,unc_vals,device,
             batch_unc[torch.arange(batch_unc.size(0)),obj_labels] = 1
             if not background_mem:
                 batch_unc = batch_unc[:,1:]
-                batch_unc = batch_unc[obj_labels!=0,:]
+                batch_unc = batch_unc[(obj_labels!=0).to(batch_unc.device),:]
             tmp_dict['al'] = batch_unc.numpy()
     #             tmp_list = []
     #             for j in range(len(obj_labels)):
@@ -149,7 +149,7 @@ def uncertainty_computation(data,dataset,object_detector,model,unc_vals,device,
                     'contacting': pred['contacting_gt']}
 
         for rel,label in rel_labels.items():
-            np.save(rel_emb_path+str(index)+'_'+rel+'_labels.npy',label,allow_pickle=True)
+            np.save(rel_emb_path+str(index)+'_'+rel+'_labels.npy', np.array(label, dtype=object), allow_pickle=True)
 
         tmp_dict = {}
         
