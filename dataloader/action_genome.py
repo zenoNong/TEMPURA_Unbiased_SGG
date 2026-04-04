@@ -176,9 +176,9 @@ class AG(Dataset):
 
         ## for a mini dataset debugging
         
-        # self.video_list = self.video_list[:10]
-        # self.video_size = self.video_size[:10]
-        # self.gt_annotations = self.gt_annotations[:10]
+        self.video_list = self.video_list[:10]
+        self.video_size = self.video_size[:10]
+        self.gt_annotations = self.gt_annotations[:10]
         
     def __getitem__(self, index):
 

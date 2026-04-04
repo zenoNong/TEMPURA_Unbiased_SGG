@@ -24,7 +24,7 @@ from lib.tempura import TEMPURA
 from lib.ds_track import get_sequence
 
 warnings.filterwarnings("ignore", category=DeprecationWarning)
-# warnings.filterwarnings('ignore', category=np.VisibleDeprecationWarning)
+# # warnings.filterwarnings('ignore', category=np.VisibleDeprecationWarning)
 """------------------------------------some settings----------------------------------------"""
 conf = Config()
 print('The CKPT saved here:', conf.save_path)

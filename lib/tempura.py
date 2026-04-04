@@ -259,6 +259,18 @@ class ObjectClassifier(nn.Module):
 
                 for i in range(b):
                     local_human_idx = torch.argmax(entry['distribution'][box_idx == i, 0]) # the local bbox index with highest human score in this frame
+                    # Grab the device where the main tensor currently lives (likely your GPU)
+                    current_device = box_idx.device
+
+                    # Force the indexed tensor to that same device
+                    if torch.is_tensor(global_idx):
+                        global_idx = global_idx.to(current_device)
+
+                    # Force the secondary index tensor to that device (if it's a tensor)
+                    if torch.is_tensor(local_human_idx):
+                        local_human_idx = local_human_idx.to(current_device)
+
+                    # Now execute the original line
                     HUMAN_IDX[i] = global_idx[box_idx == i][local_human_idx]
 
                 entry['pred_labels'][HUMAN_IDX.squeeze()] = 1
