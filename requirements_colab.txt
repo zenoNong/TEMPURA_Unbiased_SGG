@@ -15,6 +15,7 @@ tqdm>=4.65
 easydict>=1.9
 PyYAML>=6.0
 dill>=0.3.6
+pytorch-metric-learning
 
 # For word vectors
 # six is no longer needed (replaced with native Python 3)
